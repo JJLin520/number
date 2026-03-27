@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>你的數字，一直在說話｜宇宙數字原力學</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1814;
+  --ink2: #3d3a34;
+  --ink3: #7a756c;
+  --ink4: #b8b2a8;
+  --paper: #f7f4ef;
+  --paper2: #ede9e2;
+  --paper3: #e2ddd5;
+  --gold: #c4a35a;
+  --gold2: #a8873e;
+  --serif: 'Noto Serif TC', serif;
+  --sans: 'Noto Sans TC', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html { background: var(--ink); }
+
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  max-width: 420px;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+  animation: fadeIn 0.4s ease;
+}
+.page.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── COVER ── */
+.cover {
+  background: var(--ink);
+  color: var(--paper);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 56px 32px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(196,163,90,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 20% 80%, rgba(196,163,90,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.cover-tag {
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.cover-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 48px 0; }
+
+.cover-symbol {
+  font-family: var(--serif);
+  font-size: 80px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 32px;
+  opacity: 0.9;
+}
+
+.cover-title {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--paper);
+  margin-bottom: 20px;
+  letter-spacing: 0.04em;
+}
+
+.cover-title em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.cover-sub {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--ink4);
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+
+.cover-divider {
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  margin: 28px 0;
+  opacity: 0.6;
+}
+
+.cover-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.cover-author {
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--ink3);
+  line-height: 1.7;
+}
+
+.cover-author strong {
+  display: block;
+  color: var(--ink4);
+  font-weight: 400;
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+
+.btn-start {
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 100px;
+  padding: 12px 24px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-start:active { transform: scale(0.97); background: var(--gold2); }
+
+/* ── INNER PAGES ── */
+.inner {
+  background: var(--paper);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header {
+  padding: 48px 28px 28px;
+  border-bottom: 1px solid var(--paper3);
+}
+
+.page-step {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.page-heading {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.page-body { flex: 1; padding: 28px; }
+
+/* ── CALC PAGE ── */
+.calc-instruction {
+  font-size: 13px;
+  color: var(--ink3);
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+
+.input-group { margin-bottom: 8px; }
+
+.input-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink4);
+  margin-bottom: 8px;
+  display: block;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.bday-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--paper3);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.bday-input:focus { border-color: var(--gold); }
+.bday-input::placeholder { color: var(--ink4); font-size: 14px; letter-spacing: 0.05em; }
+
+.calc-result-box {
+  display: none;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 28px 24px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.result-big {
+  font-family: var(--serif);
+  font-size: 72px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.result-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--ink4);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.result-steps {
+  font-family: var(--sans);
+  font-size: 11px;
+  color: var(--ink3);
+  line-height: 1.8;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  padding: 10px 14px;
+  letter-spacing: 0.04em;
+}
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 20px;
+  color: var(--ink4);
+  font-size: 12px;
+}
+.or-divider::before, .or-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--paper3);
+}
+
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.num-chip {
+  border: 1px solid var(--paper3);
+  border-radius: 10px;
+  padding: 14px 8px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s;
+  background: var(--paper);
+}
+.num-chip:hover { border-color: var(--gold); background: var(--paper2); }
+.num-chip.selected {
+  border-color: var(--gold);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.num-chip-n {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 300;
+  color: inherit;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.num-chip.selected .num-chip-n { color: var(--gold); }
+
+.num-chip-name {
+  font-size: 10px;
+  color: var(--ink4);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+.num-chip.selected .num-chip-name { color: var(--ink3); }
+
+/* ── ARCHETYPE PAGE ── */
+.arch-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 56px 28px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.arch-header-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 90% 90%, rgba(196,163,90,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.arch-tag {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.arch-num-display {
+  font-family: var(--serif);
+  font-size: 96px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 0.9;
+  margin-bottom: 16px;
+  opacity: 0.9;
+}
+
+.arch-name {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--paper);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.arch-tagline {
+  font-size: 13px;
+  color: var(--ink3);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+}
+
+.arch-body { padding: 32px 28px; flex: 1; }
+
+.mirror-section { margin-bottom: 32px; }
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  font-weight: 400;
+}
+
+.mirror-text {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.95;
+  color: var(--ink2);
+  border-left: 2px solid var(--gold);
+  padding-left: 16px;
+}
+
+.ls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.ls-card {
+  background: var(--paper2);
+  border-radius: 10px;
+  padding: 16px 14px;
+}
+
+.ls-card-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.ls-card-text {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.mission-block {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 10px;
+  padding: 20px 18px;
+  text-align: center;
+}
+
+.mission-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.mission-text {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--paper);
+  line-height: 1.8;
+}
+
+.mission-text em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+/* ── TEASE PAGE ── */
+.tease-page {
+  background: var(--ink);
+  color: var(--paper);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 64px 32px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tease-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(196,163,90,0.07) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.tease-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+.tease-overline {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.tease-big {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--paper);
+  margin-bottom: 28px;
+  letter-spacing: 0.02em;
+}
+
+.tease-big em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.tease-desc {
+  font-size: 14px;
+  color: var(--ink4);
+  line-height: 2;
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+
+.dimension-list {
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.dimension-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 13px;
+  color: var(--ink4);
+  font-weight: 300;
+}
+
+.dimension-list li:first-child { border-top: 1px solid rgba(255,255,255,0.06); }
+
+.dim-num {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--gold);
+  min-width: 20px;
+  opacity: 0.8;
+}
+
+.dim-name { color: var(--paper); font-weight: 400; min-width: 80px; }
+.dim-desc { color: var(--ink3); font-size: 12px; }
+
+.tease-event-box {
+  border: 1px solid rgba(196,163,90,0.3);
+  border-radius: 12px;
+  padding: 22px 20px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.event-date {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.event-title {
+  font-size: 13px;
+  color: var(--paper);
+  margin-bottom: 4px;
+  font-weight: 400;
+}
+
+.event-free {
+  font-size: 11px;
+  color: var(--ink3);
+  letter-spacing: 0.1em;
+}
+
+.btn-cta {
+  display: block;
+  width: 100%;
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 100px;
+  padding: 16px 24px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  margin-bottom: 12px;
+}
+.btn-cta:active { transform: scale(0.97); background: var(--gold2); }
+
+.cta-note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink3);
+  letter-spacing: 0.06em;
+}
+
+/* ── NAV BAR ── */
+.nav-bar {
+  padding: 20px 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--paper3);
+  background: var(--paper);
+}
+
+.nav-bar.dark {
+  background: var(--ink);
+  border-top-color: rgba(255,255,255,0.08);
+}
+
+.nav-btn {
+  background: none;
+  border: 1px solid var(--paper3);
+  border-radius: 100px;
+  padding: 8px 18px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--ink3);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.nav-btn:hover { border-color: var(--ink4); color: var(--ink); }
+.nav-btn:disabled { opacity: 0.25; cursor: default; pointer-events: none; }
+.nav-btn.dark {
+  border-color: rgba(255,255,255,0.15);
+  color: var(--ink3);
+}
+.nav-btn.dark:hover { border-color: var(--gold); color: var(--gold); }
+
+.nav-primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.nav-primary:hover { background: var(--ink2); color: var(--paper); border-color: var(--ink2); }
+
+.nav-primary.dark {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+.nav-primary.dark:hover { background: var(--gold2); border-color: var(--gold2); }
+
+.dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--paper3);
+  transition: all 0.2s;
+}
+.dot.active {
+  background: var(--gold);
+  width: 16px;
+  border-radius: 3px;
+}
+.dots.dark .dot { background: rgba(255,255,255,0.15); }
+.dots.dark .dot.active { background: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- PAGE 0: COVER -->
+<div class="page active" id="p0">
+  <div class="cover">
+    <div class="cover-bg"></div>
+    <div class="cover-tag">宇宙數字原力學</div>
+    <div class="cover-body">
+      <div class="cover-symbol">∞</div>
+      <div class="cover-title">你的數字，<br>一直在<em>說話</em></div>
+      <div class="cover-divider"></div>
+      <div class="cover-sub">用你的生日，找到<br>你這輩子最重要的一個秘密</div>
+    </div>
+    <div class="cover-footer">
+      <div class="cover-author">
+        <strong>JJ 林炳騰</strong>
+        宇宙序能品牌創辦人<br>NGH催眠講師｜NLP導師
+      </div>
+      <button class="btn-start" onclick="goPage(1)">開始 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 1: CALC -->
+<div class="page" id="p1">
+  <div class="inner">
+    <div class="page-header">
+      <div class="page-step">Step 01</div>
+      <div class="page-heading">算出你的<br>主命數</div>
+    </div>
+    <div class="page-body">
+      <div class="calc-instruction">
+        把你的生日每一個數字全部相加，<br>直到剩下一位數——那就是你的主命數。
+      </div>
+      <div class="input-group">
+        <label class="input-label">輸入生日（8碼）</label>
+        <input class="bday-input" type="tel" id="bday" maxlength="8" placeholder="例：19900715" oninput="calcNum()">
+      </div>
+      <div class="calc-result-box" id="calc-result">
+        <div class="result-big" id="result-num">5</div>
+        <div class="result-label">你的主命數</div>
+        <div class="result-steps" id="calc-steps"></div>
+      </div>
+      <div class="or-divider">或直接選擇</div>
+      <div class="num-grid" id="num-grid"></div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="goPage(0)">← 上一頁</button>
+      <div class="dots" id="dots1"></div>
+      <button class="nav-btn nav-primary" id="next1" onclick="goToArchetype()" disabled>看我的原型 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: ARCHETYPE -->
+<div class="page" id="p2">
+  <div style="display:flex;flex-direction:column;min-height:100vh">
+    <div class="arch-header">
+      <div class="arch-header-bg"></div>
+      <div class="arch-tag" id="arch-tag">命數</div>
+      <div class="arch-num-display" id="arch-num">—</div>
+      <div class="arch-name" id="arch-name">—</div>
+      <div class="arch-tagline" id="arch-tagline">—</div>
+    </div>
+    <div class="arch-body">
+      <div class="mirror-section">
+        <div class="section-label">你的鏡子</div>
+        <div class="mirror-text" id="arch-mirror">—</div>
+      </div>
+      <div class="ls-grid">
+        <div class="ls-card">
+          <div class="ls-card-label">你的光</div>
+          <div class="ls-card-text" id="arch-light">—</div>
+        </div>
+        <div class="ls-card">
+          <div class="ls-card-label">你的影</div>
+          <div class="ls-card-text" id="arch-shadow">—</div>
+        </div>
+      </div>
+      <div class="mission-block">
+        <div class="mission-label">你的使命</div>
+        <div class="mission-text" id="arch-mission">—</div>
+      </div>
+    </div>
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="goPage(1)">← 換一個</button>
+      <div class="dots" id="dots2"></div>
+      <button class="nav-btn nav-primary" onclick="goPage(3)">還有更多 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: TEASE + CTA -->
+<div class="page" id="p3">
+  <div class="tease-page">
+    <div class="tease-bg"></div>
+    <div class="tease-body">
+      <div class="tease-overline">但這只是開始</div>
+      <div class="tease-big">主命數<br>只是你的<br><em>第一層</em>。</div>
+      <div class="tease-desc">你還有五個維度，<br>等著被看見——</div>
+      <ul class="dimension-list">
+        <li><span class="dim-num">①</span><span class="dim-name">主命數</span><span class="dim-desc">你的天命核心</span></li>
+        <li><span class="dim-num">②</span><span class="dim-name">靈魂數</span><span class="dim-desc">你內在真正渴望的</span></li>
+        <li><span class="dim-num">③</span><span class="dim-name">人格數</span><span class="dim-desc">你呈現給世界的樣子</span></li>
+        <li><span class="dim-num">④</span><span class="dim-name">貴人數</span><span class="dim-desc">你的貴人頻率在哪裡</span></li>
+        <li><span class="dim-num">⑤</span><span class="dim-name">成熟數</span><span class="dim-desc">你人生後半段的方向</span></li>
+        <li><span class="dim-num">⑥</span><span class="dim-name">流年數</span><span class="dim-desc">你現在正在走的能量</span></li>
+      </ul>
+      <div class="tease-event-box">
+        <div class="event-date">4 / 7</div>
+        <div class="event-title">宇宙數字原力學｜線上直播</div>
+        <div class="event-free">完全免費｜名額有限</div>
+      </div>
+      <a class="btn-cta" href="https://forms.gle/qeWLD5WF1gP6y4NVA" target="_blank">免費報名直播 →</a>
+      <div class="cta-note">先來，先看見。先看見，先改變。</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const archetypes = {
+  1:{name:"開創者",tagline:"第一個踏進未知的人",mirror:"你很少能停下來。不是因為你閒不住——是因為你心裡有一個聲音一直說：還不夠，還可以更好。那個聲音既是你的引擎，也是你最深的疲憊。",light:"行動力強，天生領導氣場，能點燃整個房間的能量",shadow:"有時用強勢掩蓋內心的不安全感，難以放手讓別人來",mission:"你這輩子來這裡，是為了<em>開路</em>——讓那些不敢踏出去的人，看見前面有路。"},
+  2:{name:"連結者",tagline:"讓人與人之間有了橋",mirror:"你能感覺到別人感覺不到的東西。一個眼神、一句沒說完的話——你都接收到了。這是你的禮物，但沒有人教過你怎麼用它，而不讓自己累垮。",light:"善解人意，溫和細膩，是團隊和諧運作的潤滑劑",shadow:"容易忽略自己的需求，長期活在別人的期待裡",mission:"你這輩子來這裡，是為了<em>連結</em>——讓孤單的人知道，他不是一個人。"},
+  3:{name:"表達者",tagline:"靈魂透過嘴巴出口",mirror:"你的腦子裡住著一千個想法，但說出口的時候，有時連你自己都不確定那是真的你。語言是你的武器，但你還沒完全馴服它。",light:"溝通力強，點子多，樂觀感染力強，能讓任何場合活起來",shadow:"情緒起伏大，有時說了但沒做到",mission:"你這輩子來這裡，是為了<em>表達</em>——把那些人心裡說不出的話，替他們說出來。"},
+  4:{name:"規劃者",tagline:"讓混亂的世界有了秩序",mirror:"你不是不敢冒險，你只是需要看清楚再走。而身邊的人說你太慢、太謹慎——但他們不知道，你每一步都是算過的。",light:"穩定踏實，注重細節，是團隊裡最可靠的那根柱子",shadow:"過於保守，有時因為追求安全感而錯過時機",mission:"你這輩子來這裡，是為了<em>建造</em>——把別人的夢想，蓋成可以住進去的地方。"},
+  5:{name:"探索者",tagline:"永遠在找下一個地平線",mirror:"你不是花心，你只是靈魂太大，裝不進一個框。每次以為找到了，卻又感覺少了什麼——那個「少了的東西」，才是你真正在找的。",light:"好奇心旺盛，適應力強，能在變化中找到機會",shadow:"難以定下來，給出承諾後又因感覺消失而退縮",mission:"你這輩子來這裡，是為了<em>探索</em>——帶回那些沒有人去過的地方的答案。"},
+  6:{name:"愛人者",tagline:"愛是他的語言，也是他的課題",mirror:"你給出去的愛，從來不是小事。但你心底有一個問題一直沒有得到答案：有沒有人，能夠這樣愛我？",light:"富有同理心，樂於付出，是家庭與團隊的精神支柱",shadow:"容易犧牲自己換取他人認可，長期累積後容易心寒",mission:"你這輩子來這裡，是為了<em>學會愛</em>——先從愛自己開始。"},
+  7:{name:"洞見者",tagline:"他問的問題，別人還沒想到",mirror:"你看見的比任何人都快，但說出來的時候，沒有人懂你在說什麼。你已經習慣了，一個人理解這個世界。",light:"分析力強，思維深邃，能看穿事物本質",shadow:"容易過度思考，有時因太理性而與人產生距離",mission:"你這輩子來這裡，是為了<em>洞見</em>——讓那些隱藏的真相，被更多人看見。"},
+  8:{name:"成就者",tagline:"把夢想變成數字的人",mirror:"你知道自己要什麼，你也知道怎麼得到。但有時你會在深夜問自己：我在追的這些，到底是我真正想要的，還是我以為我應該要的？",light:"目標感強，執行力驚人，天生的大局觀",shadow:"容易過度追求控制，忽略情感需求",mission:"你這輩子來這裡，是為了<em>創造豐盛</em>——然後證明靈性與財富可以同時存在。"},
+  9:{name:"渡化者",tagline:"他的存在本身就是一種療癒",mirror:"你見過太多人的痛，有時你分不清楚哪些是你的，哪些是別人的。你的慈悲是禮物，但沒有邊界的慈悲，會把你自己消耗掉。",light:"慈悲心深，靈性敏感，能感受他人看不見的痛苦",shadow:"容易過度犧牲，迷失在理想中而忽略現實",mission:"你這輩子來這裡，是為了<em>渡化</em>——帶著人，走回他們自己的家。"}
+};
+
+let currentNum = null;
+
+function buildDots(id, active, dark) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = '';
+  if (dark) el.classList.add('dark');
+  for (let i = 0; i < 4; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === active ? ' active' : '');
+    el.appendChild(d);
+  }
+}
+
+function goPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('p' + n).classList.add('active');
+  buildDots('dots1', n, false);
+  buildDots('dots2', n, false);
+  window.scrollTo(0, 0);
+}
+
+function calcNum() {
+  const val = document.getElementById('bday').value.replace(/\D/g, '');
+  const res = document.getElementById('calc-result');
+  const next = document.getElementById('next1');
+  if (val.length !== 8) { res.style.display = 'none'; next.disabled = true; currentNum = null; clearGrid(); return; }
+  const digits = val.split('').map(Number);
+  let steps = val.split('').join(' + ') + ' = ';
+  let sum = digits.reduce((a, b) => a + b, 0);
+  steps += sum;
+  while (sum > 9) {
+    const d2 = String(sum).split('').map(Number);
+    steps += '  →  ' + d2.join(' + ') + ' = ';
+    sum = d2.reduce((a, b) => a + b, 0);
+    steps += sum;
+  }
+  document.getElementById('result-num').textContent = sum;
+  document.getElementById('calc-steps').textContent = steps;
+  res.style.display = 'block';
+  selectNum(sum);
+}
+
+function buildGrid() {
+  const grid = document.getElementById('num-grid');
+  grid.innerHTML = '';
+  for (let i = 1; i <= 9; i++) {
+    const chip = document.createElement('div');
+    chip.className = 'num-chip';
+    chip.id = 'chip' + i;
+    chip.innerHTML = `<div class="num-chip-n">${i}</div><div class="num-chip-name">${archetypes[i].name}</div>`;
+    chip.onclick = () => selectNum(i);
+    grid.appendChild(chip);
+  }
+}
+
+function clearGrid() {
+  for (let i = 1; i <= 9; i++) {
+    const c = document.getElementById('chip' + i);
+    if (c) c.classList.remove('selected');
+  }
+}
+
+function selectNum(n) {
+  clearGrid();
+  currentNum = n;
+  const chip = document.getElementById('chip' + n);
+  if (chip) chip.classList.add('selected');
+  document.getElementById('next1').disabled = false;
+}
+
+function goToArchetype() {
+  if (!currentNum) return;
+  const a = archetypes[currentNum];
+  document.getElementById('arch-tag').textContent = '命數 ' + currentNum;
+  document.getElementById('arch-num').textContent = currentNum;
+  document.getElementById('arch-name').textContent = a.name;
+  document.getElementById('arch-tagline').textContent = a.tagline;
+  document.getElementById('arch-mirror').textContent = a.mirror;
+  document.getElementById('arch-light').textContent = a.light;
+  document.getElementById('arch-shadow').textContent = a.shadow;
+  document.getElementById('arch-mission').innerHTML = a.mission;
+  goPage(2);
+}
+
+buildGrid();
+buildDots('dots1', 0, false);
+buildDots('dots2', 0, false);
+</script>
+</body>
+</html>
